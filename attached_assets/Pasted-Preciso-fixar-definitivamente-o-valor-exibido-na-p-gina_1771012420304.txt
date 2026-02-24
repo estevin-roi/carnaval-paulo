@@ -1,0 +1,78 @@
+Preciso fixar definitivamente o valor exibido na página final de validação.
+
+IMPORTANTE:
+- NÃO alterar layout
+- NÃO alterar classes Tailwind
+- NÃO alterar estrutura visual
+- NÃO alterar lógica do restante do sistema
+- Apenas garantir que os valores exibidos sejam fixos e não dependam de variáveis, estados, params ou escolhas anteriores do usuário
+
+--------------------------------------------------
+
+OBJETIVO:
+
+O valor final deve ser SEMPRE:
+
+R$ 21,67
+
+E o texto complementar deve ser SEMPRE:
+
+R$ 21,67 para verificação
+
+Independente de qualquer opção escolhida anteriormente pelo usuário.
+
+--------------------------------------------------
+
+PASSO 1 — Substituir valor principal
+
+Localizar:
+
+<span class="text-3xl font-bold text-foreground whitespace-nowrap">
+  R$ 21,67
+</span>
+
+Garantir que o conteúdo seja fixo (hardcoded) exatamente assim:
+
+<span class="text-3xl font-bold text-foreground whitespace-nowrap">
+  R$ 21,67
+</span>
+
+Se estiver usando variável (ex: {valor}, {{amount}}, props, state etc),
+remover e substituir por valor fixo.
+
+--------------------------------------------------
+
+PASSO 2 — Substituir valor do texto menor
+
+Localizar:
+
+<p class="text-xs text-muted-foreground">
+  R$ 37,43 para verificação
+</p>
+
+Substituir definitivamente por:
+
+<p class="text-xs text-muted-foreground">
+  R$ 21,67 para verificação
+</p>
+
+Remover qualquer referência dinâmica ou cálculo automático.
+
+--------------------------------------------------
+
+PASSO 3 — Blindagem
+
+- Remover qualquer script que altere esse valor dinamicamente
+- Remover dependência de query params
+- Remover dependência de localStorage/sessionStorage
+- Remover dependência de props ou context
+- Garantir que o valor não possa ser alterado por seleção anterior
+
+--------------------------------------------------
+
+PASSO 4 — Verificação
+
+- Confirmar que o valor exibido é sempre R$ 21,67
+- Confirmar que nenhuma variável sobrescreve o valor após renderização
+- Confirmar que o build continua funcionando
+- Não alterar mais nada no projeto

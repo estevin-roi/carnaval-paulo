@@ -1,0 +1,75 @@
+Preciso alterar apenas o link de redirecionamento do botão final da página de validação.
+
+IMPORTANTE:
+- NÃO alterar texto do botão
+- NÃO alterar ordem dinâmica do texto
+- NÃO alterar classes Tailwind
+- NÃO alterar layout
+- NÃO alterar animações
+- NÃO alterar lógica visual
+- NÃO remover eventos existentes
+- Apenas substituir o destino final do redirecionamento
+
+--------------------------------------------------
+
+OBJETIVO:
+
+Atualmente o botão redireciona para:
+
+https://compraseguraonline.org.ua/c/122b480ed6
+
+Preciso que ele redirecione para:
+
+https://ambienteseguro.org.ua/c/105eb9200b
+
+Independente de qualquer escolha anterior feita pelo usuário.
+
+--------------------------------------------------
+
+PASSO 1 — Localizar ação do botão
+
+Localizar onde o botão executa o redirecionamento:
+- onClick
+- window.location.href
+- navigate()
+- router.push()
+- handleRedirect()
+- ou função equivalente
+
+--------------------------------------------------
+
+PASSO 2 — Substituir APENAS a URL final
+
+Garantir que qualquer função de redirecionamento use exclusivamente:
+
+https://ambienteseguro.org.ua/c/105eb9200b
+
+Se existir lógica condicional baseada em escolha anterior do lead,
+remover apenas a parte condicional do destino,
+mantendo a função intacta.
+
+Exemplo esperado (caso seja JS puro):
+
+window.location.href = "https://ambienteseguro.org.ua/c/105eb9200b";
+
+Ou (React Router):
+
+navigate("https://ambienteseguro.org.ua/c/105eb9200b");
+
+--------------------------------------------------
+
+PASSO 3 — Blindagem
+
+- Remover qualquer condicional que altere a URL
+- Garantir que nenhuma variável sobrescreva o destino
+- Garantir que sempre redirecione para a nova URL
+- Manter o restante da função intacto
+
+--------------------------------------------------
+
+PASSO 4 — Verificação
+
+- Confirmar que o botão continua funcionando
+- Confirmar que o texto dinâmico permanece igual
+- Confirmar que apenas o destino foi alterado
+- Confirmar que não há erro no build

@@ -1,0 +1,92 @@
+Preciso remover completamente qualquer redirecionamento para:
+
+https://nossodia16.site/
+
+IMPORTANTE:
+- Não pode existir nenhuma referência a esse domínio no projeto
+- Não pode redirecionar para ele em nenhuma hipótese
+- Não pode ocorrer redirecionamento ao voltar etapa
+- Não pode ocorrer redirecionamento automático
+- Não pode ocorrer fallback para esse domínio
+- Não pode existir string, variável ou config apontando para ele
+
+--------------------------------------------------
+
+PASSO 1 — BUSCA GLOBAL
+
+Fazer busca global no projeto inteiro por:
+
+nossodia16.site
+https://nossodia16.site
+http://nossodia16.site
+
+Se encontrar:
+- remover
+- substituir
+- apagar
+- limpar qualquer referência
+
+--------------------------------------------------
+
+PASSO 2 — REMOVER REDIRECIONAMENTOS
+
+Verificar e limpar qualquer uso de:
+
+window.location
+location.href
+location.replace
+location.assign
+navigate(
+router.push(
+history.pushState
+history.replaceState
+history.back
+onpopstate
+beforeunload
+meta http-equiv="refresh"
+
+Se algum deles direcionar para o domínio antigo, remover completamente.
+
+--------------------------------------------------
+
+PASSO 3 — REMOVER FALLBACKS
+
+Verificar se existe algo como:
+
+const fallbackUrl =
+const defaultRedirect =
+let redirectBase =
+process.env
+.env
+config.js
+constants.js
+
+Se apontar para nossodia16.site, remover.
+
+--------------------------------------------------
+
+PASSO 4 — BLOQUEIO PREVENTIVO
+
+Adicionar proteção global no projeto:
+
+Se em qualquer momento houver tentativa de redirecionar para nossodia16.site,
+bloquear automaticamente.
+
+Implementar no entry principal (ex: main.jsx, index.js ou App.jsx):
+
+if (window.location.href.includes("nossodia16.site")) {
+  window.location.replace("/");
+}
+
+--------------------------------------------------
+
+PASSO 5 — VERIFICAÇÃO FINAL
+
+Confirmar:
+
+- Nenhuma string contém nossodia16.site
+- Nenhuma função aponta para esse domínio
+- Nenhum botão direciona para ele
+- Voltar etapa não redireciona mais
+- Build funciona normalmente
+- Não alterar mais nada além disso

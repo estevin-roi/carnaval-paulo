@@ -1,0 +1,94 @@
+Preciso que você faça ajustes no meu projeto já existente.
+
+IMPORTANTE:
+- NÃO altere nenhuma lógica do sistema
+- NÃO altere estilos, classes Tailwind ou estrutura de layout
+- NÃO remova nenhum script
+- Apenas substitua ou ajuste as imagens
+- Se já existir imagem no elemento, substitua apenas o atributo src
+- Garanta que os caminhos funcionem corretamente após importar imagens externas
+
+### PASSO 1 — Garantir pasta correta
+Se não existir, crie a pasta:
+public/assets/
+
+Todas as imagens devem ficar dentro dela.
+
+---
+
+### PASSO 2 — Substituições obrigatórias
+
+1️⃣ Substituir a imagem do elemento:
+
+<img src="/assets/mascara-carnaval-v2-BjllE6H5.png" ... >
+
+→ Usar a IMAGEM 1 enviada.
+Renomear para:
+mascara-carnaval.png
+
+O elemento deve ficar:
+
+<img src="/assets/mascara-carnaval.png" alt="" class="w-14 h-14 object-contain flex-shrink-0 scale-[1.8]" style="filter: drop-shadow(rgba(255, 193, 7, 0.4) 0px 2px 8px);">
+
+
+---
+
+2️⃣ Substituir a imagem do PIX:
+
+<img src="/assets/pix-logo-DwazX9RI.svg" ... >
+
+→ Usar esta imagem externa:
+https://project-hug-a-thon.lovable.app/assets/pix-logo-DwazX9RI.svg
+
+Baixe essa imagem e salve como:
+public/assets/pix-logo.svg
+
+Atualizar elemento para:
+
+<img src="/assets/pix-logo.svg" alt="" class="w-[31px] h-[11px] p-0.5 px-1 rounded-md rounded-bl-none bg-[#edf2f1]">
+
+---
+
+3️⃣ Substituir:
+
+<img src="/assets/parabens-img-DR-nku2m.png" ... >
+
+→ Usar IMAGEM 2 enviada.
+Renomear para:
+parabens-img.png
+
+Atualizar para:
+
+<img src="/assets/parabens-img.png" alt="" class="w-28 h-auto -mt-5 flex-shrink-0">
+
+---
+
+4️⃣ Para TODOS os blocos de pontuação (50, 100, 150, 225 pontos)
+
+Substituir:
+
+<img src="/assets/p-assista-BUWulIvV.svg" ... >
+
+→ Baixar:
+https://project-hug-a-thon.lovable.app/assets/p-assista-BUWulIvV.svg
+
+Salvar como:
+public/assets/p-assista.svg
+
+Atualizar TODOS os elementos para:
+
+<img src="/assets/p-assista.svg" alt="P" class="w-full h-full">
+
+Não alterar textos nem estrutura das divs.
+
+---
+
+### PASSO 3 — Verificação final
+
+- Confirmar que nenhuma imagem aponta para hash antigo
+- Confirmar que todas apontam para /assets/novo-nome.ext
+- Garantir que o build continue funcionando
+- Garantir que não haja erro 404
+- Se necessário, limpar imports quebrados
+
+Não alterar nada além disso.
